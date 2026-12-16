@@ -45,7 +45,7 @@
             <div class="relative flex items-center justify-center mb-6">
                 <div class="absolute w-36 h-36 rounded-full bg-amber-400/15 animate-ping"></div>
                 <div
-                    class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white/5 border border-amber-400/30 p-4 shadow-2xl backdrop-blur-md flex items-center justify-center relative shadow-[0_0_50px_rgba(229,169,60,0.25)]">
+                    class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white/5 border border-amber-400/30 p-4 backdrop-blur-md flex items-center justify-center relative shadow-[0_0_50px_rgba(229,169,60,0.25)]">
                     <img src="assets/sdw-logo.webp" alt="SDW UMROH Logo"
                         class="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] animate-pulse">
                 </div>
@@ -574,6 +574,7 @@
                             placeholder="Cari warta manasik & regulasi..."
                             class="w-full pl-9 pr-8 py-2 text-xs rounded-full border border-purple-100 bg-slate-50 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sdw-pine focus:bg-white transition">
                         <button id="sdw-news-search-clear" type="button" onclick="clearSdwNewsSearch()"
+                            aria-label="Hapus pencarian" title="Hapus pencarian"
                             class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
@@ -692,10 +693,12 @@
 
                     <!-- Collapsed Pill Button -->
                     <button type="button" id="cal-sync-collapsed-pill" onclick="toggleCalendarSyncBar()"
-                        class="w-full py-2 px-3 bg-white hover:bg-slate-50 rounded-2xl border border-purple-100 text-xs font-bold text-slate-600 flex items-center justify-center gap-2 shadow-2xs transition active:scale-98 hidden">
-                        <i class="fa-solid fa-bell text-amber-500"></i>
-                        <span>Bilah Sinkronisasi &amp; Pengingat Kalender HP</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                        class="w-full py-2 px-3 bg-white hover:bg-slate-50 rounded-2xl border border-purple-100 text-xs font-bold text-slate-600 shadow-2xs transition active:scale-98 hidden">
+                        <span class="flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bell text-amber-500"></i>
+                            <span>Bilah Sinkronisasi &amp; Pengingat Kalender HP</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                        </span>
                     </button>
                 </div>
 
@@ -813,30 +816,32 @@
             <div id="tab-profile" class="app-view-container hidden space-y-4 max-w-5xl mx-auto">
                 <!-- Header Profil Jamaah (Hanya Tampil Jika Sudah Login) -->
                 <div id="profileHeaderCard"
-                    class="hidden flex items-center justify-between bg-white p-4 rounded-3xl border border-sdw-border shadow-xs">
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#240B36] to-[#551C7A] text-amber-300 flex items-center justify-center text-xl font-black shadow-md border border-amber-400/30">
-                            <i class="fa-solid fa-user-check"></i>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h2 class="font-black text-sm sm:text-base text-sdw-pine">Akun &amp; Kartu Jamaah</h2>
-                                <span id="jamaah-badge-status"
-                                    class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                    Aktif
-                                </span>
+                    class="hidden bg-white p-4 rounded-3xl border border-sdw-border shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#240B36] to-[#551C7A] text-amber-300 flex items-center justify-center text-xl font-black shadow-md border border-amber-400/30">
+                                <i class="fa-solid fa-user-check"></i>
                             </div>
-                            <p class="text-[11px] text-sdw-muted">ID Registrasi: <strong id="jamaah-reg-id"
-                                    class="text-sdw-pine font-mono">REG-SDW-2701</strong></p>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="font-black text-sm sm:text-base text-sdw-pine">Akun &amp; Kartu Jamaah</h2>
+                                    <span id="jamaah-badge-status"
+                                        class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                        Aktif
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-sdw-muted">ID Registrasi: <strong id="profile-reg-id"
+                                        class="text-sdw-pine font-mono">REG-SDW-2701</strong></p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" id="profileLogoutBtn" onclick="window.confirmLogoutPilgrim()"
-                            class="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-all cursor-pointer border border-rose-200"
-                            title="Keluar Akun">
-                            <i class="fa-solid fa-right-from-bracket text-sm"></i>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="profileLogoutBtn" onclick="window.confirmLogoutPilgrim()"
+                                class="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-all cursor-pointer border border-rose-200"
+                                title="Keluar Akun">
+                                <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1047,6 +1052,7 @@
                                 </div>
 
                                 <input type="file" id="pwaDpProofFileInput" accept="image/*,application/pdf"
+                                    aria-label="Unggah Bukti Pembayaran DP"
                                     class="hidden" onchange="window.handlePwaProofFileSelected(event)">
 
                                 <!-- Upload Dropzone / Preview -->
@@ -1836,27 +1842,29 @@
                             </div>
 
                             <!-- Bar Info Lokasi GPS & Aksi Map Perangkat (Muncul Otomatis saat GPS Aktif) -->
-                            <div id="pwaGpsInfoBox" class="hidden p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs text-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 transition-all">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs shrink-0 font-bold">
-                                        <i class="fa-solid fa-location-dot"></i>
-                                    </span>
-                                    <div>
-                                        <div id="pwaGpsLocationName" class="font-bold text-slate-800 text-[11.5px]">GPS Aktif</div>
-                                        <div id="pwaGpsCoordsText" class="text-[10px] text-slate-400 font-mono">-</div>
+                            <div id="pwaGpsInfoBox" class="hidden p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs text-slate-700 transition-all">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs shrink-0 font-bold">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </span>
+                                        <div>
+                                            <div id="pwaGpsLocationName" class="font-bold text-slate-800 text-[11.5px]">GPS Aktif</div>
+                                            <div id="pwaGpsCoordsText" class="text-[10px] text-slate-400 font-mono">-</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="flex items-center gap-1.5 w-full sm:w-auto">
-                                    <button type="button" onclick="window.openPwaDeviceMap()"
-                                        class="flex-1 sm:flex-none py-1.5 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer">
-                                        <i class="fa-solid fa-map-location-dot text-xs"></i>
-                                        <span>Buka di Map HP</span>
-                                    </button>
-                                    <button type="button" onclick="window.openAppSubView('ibadah', { tab: 'kiblat' })"
-                                        class="flex-1 sm:flex-none py-1.5 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer">
-                                        <i class="fa-solid fa-compass text-xs"></i>
-                                        <span>Arah Kiblat</span>
-                                    </button>
+                                    <div class="flex items-center gap-1.5 w-full sm:w-auto">
+                                        <button type="button" onclick="window.openPwaDeviceMap()"
+                                            class="flex-1 sm:flex-none py-1.5 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer">
+                                            <i class="fa-solid fa-map-location-dot text-xs"></i>
+                                            <span>Buka di Map HP</span>
+                                        </button>
+                                        <button type="button" onclick="window.openAppSubView('ibadah', { tab: 'kiblat' })"
+                                            class="flex-1 sm:flex-none py-1.5 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer">
+                                            <i class="fa-solid fa-compass text-xs"></i>
+                                            <span>Arah Kiblat</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
@@ -1954,7 +1962,7 @@
                 <!-- Category Tabs -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
                     <button type="button" onclick="window.filterInAppPaket('ALL', this)"
-                        class="inapp-paket-tab-btn py-2 px-4 rounded-xl bg-sdw-pine text-white font-bold text-xs cursor-pointer transition whitespace-nowrap shadow-xs font-black">Semua
+                        class="inapp-paket-tab-btn py-2 px-4 rounded-xl bg-sdw-pine text-white text-xs cursor-pointer transition whitespace-nowrap shadow-xs font-black">Semua
                         Program</button>
                     <button type="button" onclick="window.filterInAppPaket('REGULER', this)"
                         class="inapp-paket-tab-btn py-2 px-4 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 font-bold text-xs cursor-pointer transition whitespace-nowrap">Reguler</button>
@@ -2028,11 +2036,12 @@
                     class="bg-white p-4 sm:p-6 rounded-3xl border border-purple-100 shadow-sm space-y-4">
                     <!-- 1. Pilihan Tanggal Keberangkatan -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
                             <i class="fa-regular fa-calendar text-amber-500"></i>
                             <span>Pilih Jadwal Keberangkatan (Musim 1448H)</span>
                         </label>
                         <select id="bookingDepartureSelect" onchange="window.updateBookingCalculations()" required
+                            aria-label="Pilih Jadwal Keberangkatan"
                             class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:bg-white focus:border-sdw-pine focus:outline-none transition">
                             <option value="DEP-000001|15 Syawal 1448H (24 Maret 2027)|Saudia Airlines (SV-819)|45">
                                 15 Syawal 1448H (24 Maret 2027) • Saudia Airlines • Sisa 45 Seat
@@ -2048,7 +2057,7 @@
 
                     <!-- 2. Pilihan Tipe Kamar -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
                             <i class="fa-solid fa-bed text-purple-600"></i>
                             <span>Pilihan Tipe Kamar Hotel</span>
                         </label>
@@ -2088,11 +2097,12 @@
 
                     <!-- 3. Jumlah Jamaah -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
                             <i class="fa-solid fa-users text-teal-600"></i>
                             <span>Jumlah Jamaah yang Didaftarkan</span>
                         </label>
                         <select id="bookingPaxSelect" onchange="window.updateBookingCalculations()"
+                            aria-label="Jumlah Jamaah yang Didaftarkan"
                             class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:bg-white focus:border-sdw-pine focus:outline-none transition">
                             <option value="1">1 Orang (Pribadi)</option>
                             <option value="2">2 Orang (Suami &amp; Istri / Berdua)</option>
@@ -2962,9 +2972,11 @@
                                 <!-- Tombol Khusus Izin Sensor iOS (Muncul jika Safari 13+ memblokir sensor) -->
                                 <button type="button" id="btn-app-qibla-ios-sensor"
                                     onclick="window.SDW_KIBLAT.requestIosSensorPermission()"
-                                    class="hidden w-full max-w-sm mx-auto py-3 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-amber-200">
-                                    <i class="fa-solid fa-compass text-sm"></i> Izinkan Akses Sensor Kompas iPhone /
-                                    iPad
+                                    class="hidden w-full max-w-sm mx-auto py-3 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer border border-amber-200">
+                                    <span class="flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-compass text-sm"></i> Izinkan Akses Sensor Kompas iPhone /
+                                        iPad
+                                    </span>
                                 </button>
 
                                 <!-- Tombol Sinkronisasi Utama -->
@@ -3007,7 +3019,7 @@
                             <!-- Info Peta Satelit -->
                             <div
                                 class="p-3 bg-amber-400/10 rounded-2xl border border-amber-400/30 text-xs text-amber-100 leading-relaxed">
-                                <strong class="text-amber-300 block font-bold mb-1 flex items-center gap-1.5">
+                                <strong class="text-amber-300 font-bold mb-1 flex items-center gap-1.5">
                                     <i class="fa-solid fa-satellite"></i> Panduan Satelit Garis Lurus (100% Bebas
                                     Gangguan Magnet):
                                 </strong>
@@ -3067,7 +3079,8 @@
 
                 <!-- ==================== MODAL PANDUAN KALIBRASI SENSOR ANGKA 8 ==================== -->
                 <div id="kiblat-calibration-modal"
-                    class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-md p-4 animate-fade-in">
+                    class="hidden fixed inset-0 z-[9999] bg-black/70 backdrop-blur-md p-4 animate-fade-in">
+                    <div class="flex items-center justify-center min-h-full">
                     <div
                         class="bg-gradient-to-br from-[#1F0628] via-[#350E46] to-[#1a0522] text-white rounded-3xl max-w-md w-full p-5 sm:p-6 border border-amber-400/50 shadow-2xl space-y-4">
                         <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -3079,6 +3092,7 @@
                                 <h3 class="font-bold text-sm sm:text-base text-white">Kalibrasi Kompas Smartphone</h3>
                             </div>
                             <button type="button" onclick="window.SDW_KIBLAT.closeCalibrationModal()"
+                                aria-label="Tutup modal kalibrasi" title="Tutup"
                                 class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
@@ -3122,6 +3136,7 @@
                             class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm tracking-wide shadow-lg transition active:scale-98 cursor-pointer">
                             Selesai &amp; Terapkan Kalibrasi
                         </button>
+                    </div>
                     </div>
                 </div>
 
