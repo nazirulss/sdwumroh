@@ -133,16 +133,43 @@
         return fallback;
     }
 
+    function populateCertPeriodFilter(allRegs, certStore) {
+        const periodSelect = document.getElementById('cert-filter-period');
+        if (!periodSelect) return;
+        const currentVal = periodSelect.value || 'ALL';
+        const dates = [...new Set(
+            (allRegs || []).map(r => {
+                const cert = certStore[r.id] || null;
+                return (cert && cert.departureDate) ? cert.departureDate : formatCleanDate(r.departureDate || r.departure || r.departure_date || '15 Jan 2027');
+            }).filter(Boolean)
+        )];
+        periodSelect.innerHTML = '<option value="ALL">Semua Periode Keberangkatan</option>' +
+            dates.map(d => `<option value="${d}">${d}</option>`).join('');
+        periodSelect.value = dates.includes(currentVal) ? currentVal : 'ALL';
+    }
+
     // 1. Render Tabel E-Sertifikat di Portal Admin
     function renderCertificates() {
         const tbody = document.getElementById('table-certificates-body');
         if (!tbody) return;
 
+        let regs = getRegistrationsList();
+        const certStore = getCertificatesStore();
+        populateCertPeriodFilter(regs, certStore);
+
         const searchInput = document.getElementById('cert-search-input');
         const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
 
-        let regs = getRegistrationsList();
-        const certStore = getCertificatesStore();
+        const periodSelect = document.getElementById('cert-filter-period');
+        const periodFilter = periodSelect ? periodSelect.value : 'ALL';
+
+        if (periodFilter && periodFilter !== 'ALL') {
+            regs = regs.filter(r => {
+                const cert = certStore[r.id] || null;
+                const depDate = (cert && cert.departureDate) ? cert.departureDate : formatCleanDate(r.departureDate || r.departure || r.departure_date || '15 Jan 2027');
+                return depDate === periodFilter;
+            });
+        }
 
         if (query) {
             regs = regs.filter(r => {
@@ -883,21 +910,23 @@
             }
             const res = await SDW_API.post('uploadCertificatePhoto', {
                 regId: regId,
+                base64Data: photoBase64,
                 photoBase64: photoBase64,
                 displayName: displayName,
                 certificateNo: certNo,
                 fileName: `PASFOTO_${regId}.jpg`
             });
             if (res && res.success && res.data) {
+                const uploadedUrl = res.data.driveUrl || res.data.url;
                 if (res.data.driveError) {
                     console.warn('[SDW_CERT] Google Drive scope pending:', res.data.driveError);
                     if (typeof admin.showToast === 'function') {
                         admin.showToast(`⚠️ Foto tersimpan di spreadsheet, namun izin Google Drive perlu diperbarui via Deploy > Kelola Deployment.`);
                     }
-                } else if (res.data.driveUrl) {
+                } else if (uploadedUrl) {
                     const certStore = getCertificatesStore();
                     if (certStore[regId]) {
-                        certStore[regId].photoUrl = res.data.driveUrl;
+                        certStore[regId].photoUrl = uploadedUrl;
                         certStore[regId].driveFileId = res.data.fileId;
                         certStore[regId].driveViewLink = res.data.viewLink;
                         certStore[regId].isDriveSynced = true;

@@ -2731,9 +2731,17 @@
 
                     <!-- Filter Bar -->
                     <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-                        <div class="relative flex-1 min-w-[200px] max-w-sm">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="cert-search-input" oninput="SDW_ADMIN.renderCertificates()" placeholder="Cari nama jamaah, ID registrasi..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-sdw-pine outline-none">
+                        <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                            <div class="relative flex-1 min-w-[200px] max-w-sm">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="cert-search-input" oninput="SDW_ADMIN.renderCertificates()" placeholder="Cari nama jamaah, ID registrasi..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-sdw-pine outline-none">
+                            </div>
+                            <div class="flex items-center gap-1.5 text-xs text-slate-600">
+                                <i class="fa-regular fa-calendar text-slate-400"></i>
+                                <select id="cert-filter-period" onchange="SDW_ADMIN.renderCertificates()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-sdw-pine cursor-pointer" aria-label="Filter Periode Keberangkatan Umroh">
+                                    <option value="ALL">Semua Periode Keberangkatan</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs text-slate-500 font-bold">Template Piagam:</span>
