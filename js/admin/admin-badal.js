@@ -830,7 +830,13 @@
     }
 
     async function downloadBulkBadal() {
-        const list = getBadalStore();
+        let list = getBadalStore();
+        const periodSelect = document.getElementById('badal-filter-period');
+        const periodFilter = periodSelect ? periodSelect.value : 'ALL';
+        if (periodFilter && periodFilter !== 'ALL') {
+            list = list.filter(b => (b.tanggalPelaksanaan || '').includes(periodFilter));
+        }
+
         const issued = list.filter(b => b.status === 'ISSUED');
 
         if (issued.length === 0) {

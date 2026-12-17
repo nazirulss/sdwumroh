@@ -1212,8 +1212,18 @@
 
     // 11. Download Massal Seluruh Sertifikat Kloter
     async function downloadBulkCertificates() {
-        const regs = getRegistrationsList();
+        let regs = getRegistrationsList();
         const certStore = getCertificatesStore();
+
+        const periodSelect = document.getElementById('cert-filter-period');
+        const periodFilter = periodSelect ? periodSelect.value : 'ALL';
+        if (periodFilter && periodFilter !== 'ALL') {
+            regs = regs.filter(r => {
+                const cert = certStore[r.id] || null;
+                const depDate = (cert && cert.departureDate) ? cert.departureDate : formatCleanDate(r.departureDate || r.departure || r.departure_date || '15 Jan 2027');
+                return depDate === periodFilter;
+            });
+        }
 
         const issuedList = regs.filter(r => {
             const cert = certStore[r.id];
