@@ -1005,6 +1005,17 @@
     function onBadalDateFilterChange(val) {
         activeBadalDateFilter = val;
         activeBadalPilgrim = null;
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('view', 'sertifikat');
+            url.searchParams.set('tab', 'badal');
+            if (val && val !== 'ALL') {
+                url.searchParams.set('date', val);
+            } else {
+                url.searchParams.delete('date');
+            }
+            window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
         renderBadalCertificate();
     }
 

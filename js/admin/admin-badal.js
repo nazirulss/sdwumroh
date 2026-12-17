@@ -199,6 +199,20 @@
         }
     }
 
+    function populateBadalPeriodFilter(allList) {
+        const periodSelect = document.getElementById('badal-filter-period');
+        if (!periodSelect) return;
+        const currentVal = periodSelect.value || 'ALL';
+        const dates = [...new Set(
+            (allList || [])
+                .map(item => String(item.tanggalPelaksanaan || '').trim())
+                .filter(Boolean)
+        )];
+        periodSelect.innerHTML = '<option value="ALL">Semua Periode Pelaksanaan</option>' +
+            dates.map(d => `<option value="${d}">${d}</option>`).join('');
+        periodSelect.value = dates.includes(currentVal) ? currentVal : 'ALL';
+    }
+
     // ==================== 1. RENDER TABEL BADAL CERTIFICATES ====================
     function renderBadalCertificates() {
         if (!hasSyncedCloud) {
@@ -209,6 +223,9 @@
         const tbody = document.getElementById('table-badal-certificates-body');
         if (!tbody) return;
 
+        let list = getBadalStore();
+        populateBadalPeriodFilter(list);
+
         const searchInput = document.getElementById('badal-search-input');
         const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
 
@@ -217,8 +234,6 @@
 
         const statusSelect = document.getElementById('badal-filter-status');
         const statusFilter = statusSelect ? statusSelect.value : 'ALL';
-
-        let list = getBadalStore();
 
         // Filter Periode
         if (periodFilter && periodFilter !== 'ALL') {
